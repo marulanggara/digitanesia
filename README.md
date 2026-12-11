@@ -20,7 +20,6 @@ python -m http.server 8000
 | `main.js`     | Efek scroll dan pointer, animasi mockup (menghormati `prefers-reduced-motion`) |
 | `img/`        | Foto project dan logo (`img/logo/`: versi warna, hitam, dan latar gelap) |
 | `DESIGN.md`   | Design system: warna, tipografi, komponen. Brief awal ada di `DESIGN.v1.md` |
-| `docs/`       | Catatan rencana pengerjaan |
 
 Font (Jost, Figtree) dimuat dari Google Fonts.
 
