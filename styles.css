@@ -154,14 +154,14 @@ header nav>.home {
   font-weight: 700
 }
 
-/* Digimasc. The image has a white background; multiply drops it on the light hero */
+/* Digimasc (transparent PNG) stands in front of the wordmark, head over its lower half */
 .mascot {
   display: block;
   position: relative;
-  width: min(380px, 80%);
-  height: auto;
-  margin: -3vw auto 16px;
-  mix-blend-mode: multiply
+  z-index: 1;
+  width: auto;
+  height: clamp(240px, 30vw, 420px);
+  margin: calc(-1 * clamp(28px, 6vw, 96px)) auto 16px
 }
 
 .hero p {
@@ -649,8 +649,17 @@ footer svg {
     transform: translate3d(calc(var(--mx, 0)*-24px), calc(var(--y, 0)*.35px), 0)
   }
 
+  /* Digimasc: pops up once on load, leans toward the pointer, hops when hovered. No endless loop. */
   .mascot {
-    transform: translate3d(calc(var(--mx, 0)*20px), calc(var(--y, 0)*-.1px), 0)
+    transform: translate3d(calc(var(--mx, 0)*20px), calc(var(--y, 0)*-.1px), 0);
+    transform-origin: 50% 100%;
+    rotate: calc(var(--mx, 0)*6deg);
+    transition: rotate .3s ease-out;
+    animation: mascot-in .9s cubic-bezier(.2, .9, .3, 1.25) .15s both
+  }
+
+  .mascot:hover {
+    animation: mascot-hop .6s ease-out
   }
 
   .case:hover .frame {
@@ -671,5 +680,25 @@ footer svg {
   * {
     transition: none !important;
     scroll-behavior: auto !important
+  }
+}
+
+@keyframes mascot-in {
+  from {
+    opacity: 0;
+    translate: 0 60px;
+    scale: .85
+  }
+}
+
+@keyframes mascot-hop {
+  35% {
+    translate: 0 -18px;
+    scale: 1.02 .98
+  }
+
+  60% {
+    translate: 0 0;
+    scale: 1.03 .96
   }
 }
