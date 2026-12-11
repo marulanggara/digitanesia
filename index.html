@@ -4,11 +4,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Digitanesia — software for growing teams</title>
-  <meta name="description" content="Digitanesia builds web, mobile and AI software for growing teams, from first sketch to long-term support.">
+  <title>Digitanesia: websites, apps and business systems</title>
+  <meta name="description" content="Digitanesia designs and builds websites, apps and business systems, from first consultation to ongoing support.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Digitanesia — software for growing teams">
-  <meta property="og:description" content="Digitanesia builds web, mobile and AI software for growing teams, from first sketch to long-term support.">
+  <meta property="og:title" content="Digitanesia: websites, apps and business systems">
+  <meta property="og:description" content="Digitanesia designs and builds websites, apps and business systems, from first consultation to ongoing support.">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="icon" type="image/svg+xml" href="img/logo/12-blok-ikon-warna.svg">
   <link rel="stylesheet"
@@ -30,170 +30,166 @@
   <main id="main">
     <section class="hero">
       <h1>DIGITANESIA</h1>
-      <div class="scene">
-        <div class="layer a" aria-hidden="true">✓ Order delivered</div>
-        <div class="stage" role="img" aria-label="Sample shipments dashboard">
-          <div class="product">
-            <aside><i class="line"></i><i class="line"></i><i class="line"></i></aside>
-            <div>Shipments overview<span class="bars"><i style="height:48%"></i><i style="height:68%"></i><i
-                  style="height:58%"></i><i style="height:84%"></i><i style="height:74%"></i><i
-                  style="height:100%"></i></span></div>
-          </div>
-        </div>
-        <div class="layer b" aria-hidden="true">↑ On time 96%</div>
-      </div>
-      <p>We build web, mobile and AI software for growing teams.</p>
+      <!-- Draft mascot: the four logo blocks as one character. See TODO.md before final. -->
+      <svg class="mascot" viewBox="0 0 360 340" width="360" height="340" role="img"
+        aria-label="The Digitanesia mascot, built from the four blocks of the logo, waving hello">
+        <defs>
+          <linearGradient id="m-green" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#4FBF9C" />
+            <stop offset="1" stop-color="#2E9E7E" />
+          </linearGradient>
+          <linearGradient id="m-dark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2A5A50" />
+            <stop offset="1" stop-color="#0B2A24" />
+          </linearGradient>
+          <filter id="m-blur"><feGaussianBlur stdDeviation="3" /></filter>
+          <rect id="m-sq" width="30" height="30" rx="3" />
+          <rect id="m-bar" x="8" y="46" width="30" height="66" rx="3" />
+          <path id="m-dee" d="M49 46H79A33 33 0 0 1 79 112H49a3 3 0 0 1-3-3V49a3 3 0 0 1 3-3Z" />
+          <!-- Depth: the front shape swept 5 units right and 4 down -->
+          <g id="m-side-sq"><use href="#m-sq" x="1" y=".8" /><use href="#m-sq" x="2" y="1.6" /><use href="#m-sq" x="3" y="2.4" /><use href="#m-sq" x="4" y="3.2" /><use href="#m-sq" x="5" y="4" /></g>
+          <g id="m-side-bar"><use href="#m-bar" x="1" y=".8" /><use href="#m-bar" x="2" y="1.6" /><use href="#m-bar" x="3" y="2.4" /><use href="#m-bar" x="4" y="3.2" /><use href="#m-bar" x="5" y="4" /></g>
+          <g id="m-side-dee"><use href="#m-dee" x="1" y=".8" /><use href="#m-dee" x="2" y="1.6" /><use href="#m-dee" x="3" y="2.4" /><use href="#m-dee" x="4" y="3.2" /><use href="#m-dee" x="5" y="4" /></g>
+        </defs>
+        <g transform="translate(70 34) scale(2.2)">
+          <ellipse cx="62" cy="127" rx="64" ry="6" fill="#0F2A2A" opacity=".16" filter="url(#m-blur)" />
+          <ellipse cx="25" cy="119" rx="11" ry="5" fill="#0B2A24" />
+          <ellipse cx="79" cy="119" rx="13" ry="5" fill="#0B2A24" />
+          <g class="wave">
+            <path d="M10 68C-2 64-9 52-7 38" fill="none" stroke="#0B2A24" stroke-width="6" stroke-linecap="round" />
+            <circle cx="-7" cy="34" r="5.5" fill="url(#m-green)" />
+          </g>
+          <path d="M110 82C121 88 124 98 120 106" fill="none" stroke="#0B2A24" stroke-width="6" stroke-linecap="round" />
+          <circle cx="120" cy="109" r="5.5" fill="url(#m-green)" />
+          <g transform="translate(82 8)"><use href="#m-side-sq" fill="#04120F" /><use href="#m-sq" fill="url(#m-dark)" /></g>
+          <g transform="translate(8 8)"><use href="#m-side-sq" fill="#1E6E57" /><use href="#m-sq" fill="url(#m-green)" /></g>
+          <use href="#m-side-bar" fill="#04120F" />
+          <use href="#m-bar" fill="url(#m-dark)" />
+          <use href="#m-side-dee" fill="#04120F" />
+          <use href="#m-dee" fill="url(#m-dark)" />
+          <ellipse cx="68" cy="74" rx="7" ry="8" fill="#fff" />
+          <ellipse cx="89" cy="74" rx="7" ry="8" fill="#fff" />
+          <g class="pupils" fill="#0B2A24">
+            <circle cx="69" cy="75" r="3.4" />
+            <circle cx="90" cy="75" r="3.4" />
+          </g>
+          <path d="M71 92Q78.5 99 86 92" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+        </g>
+      </svg>
+      <p>We design and build websites, apps and business systems.</p>
       <a class="btn" href="#projects">See our projects</a>
     </section>
 
     <section class="about" id="about">
       <h2>About us</h2>
       <div>
-        <p>Founded in 2018 in Bandung, we are a team of 24 engineers and designers working with logistics, finance and
-          retail companies. (Sample text)</p>
-        <p>Every project starts with a working prototype in two weeks, so you judge real screens instead of a slide
-          deck. (Sample text)</p>
+        <p>Digitanesia builds websites, applications and information systems for businesses and organizations, and designs
+          the interfaces people use them through.</p>
+        <p>We start by learning how your business runs, then turn your idea into software your team can rely on every
+          day.</p>
       </div>
     </section>
 
     <section id="services">
-      <h2>What we do</h2>
-      <div class="bento">
-        <article class="big">
-          <h3>Web and enterprise apps</h3>
-          <p>Portals, dashboards and internal systems shaped around your workflows.</p>
-          <div class="mock web" aria-hidden="true">
-            <div>
-              <aside><i class="line"></i><i class="line"></i><i class="line"></i></aside>
-              <div>
-                <div class="tiles">
-                  <div>Orders<b>1,284</b></div>
-                  <div>On time<b>96%</b></div>
-                </div><span class="bars"><i style="height:48%"></i><i style="height:72%"></i><i
-                    style="height:60%"></i><i style="height:88%"></i><i style="height:100%"></i></span>
-              </div>
-            </div>
-          </div>
-        </article>
-        <article class="wide">
-          <h3>Cloud and DevOps</h3>
-          <p>Architecture, CI/CD and monitoring from the first release.</p>
-          <div class="mock pipe" aria-hidden="true"><span class="card">✓ Build</span><i></i><span class="card">✓
-              Test</span><i></i><span class="card">Deploy</span></div>
-          <div class="mock log" aria-hidden="true">$ deploy production<br>✓ health checks passed</div>
-        </article>
-        <article class="tint">
-          <h3>Mobile apps</h3>
-          <p>iOS and Android.</p>
-          <div class="mock phone" aria-hidden="true">
-            <div><i></i><i></i><i></i><i></i></div>
-          </div>
-        </article>
-        <article class="hi">
-          <h3>3x faster</h3>
-          <p>Release cycle (sample)</p>
-          <svg class="mock spark" viewBox="0 0 232 90" preserveAspectRatio="none" aria-hidden="true">
-            <path pathLength="1" d="M0 82L38 64L76 72L114 42L152 50L190 20L232 3" />
-          </svg>
-        </article>
-        <article class="wide">
-          <h3>AI and automation</h3>
-          <p>Workflows that remove repetitive work.</p>
-          <div class="mock flow" aria-hidden="true"><span class="card">Invoice in</span><span class="card">AI
-              checks</span><span class="card">✓ Approved</span></div>
-        </article>
-        <article class="wide">
-          <h3>Tech stack</h3>
-          <p>A sample stack, to be replaced with yours.</p>
-          <div class="mock chips"><span class="card">React</span><span class="card">Next.js</span><span
-              class="card">Node.js</span><span class="card">PostgreSQL</span><span class="card">Docker</span><span
-              class="card">AWS</span></div>
-        </article>
-      </div>
+      <h2>Our services</h2>
+      <ol class="services" role="list">
+        <li><span class="num" aria-hidden="true">01</span>
+          <h3>Web development</h3>
+          <p>Company websites, custom web applications and online stores.</p>
+        </li>
+        <li><span class="num" aria-hidden="true">02</span>
+          <h3>Software development</h3>
+          <p>Custom software, enterprise systems and business applications, such as <a href="#projects">Rentra</a>.</p>
+        </li>
+        <li><span class="num" aria-hidden="true">03</span>
+          <h3>UI/UX design</h3>
+          <p>Interface design, user experience and clickable prototypes.</p>
+        </li>
+        <li><span class="num" aria-hidden="true">04</span>
+          <h3>Mobile app development</h3>
+          <p>We design and build mobile apps.</p>
+        </li>
+        <li><span class="num" aria-hidden="true">05</span>
+          <h3>IT solutions and support</h3>
+          <p>IT consulting, maintenance and technical support, and help moving manual work into software.</p>
+        </li>
+      </ol>
     </section>
 
     <section id="projects">
-      <h2>Projects</h2>
-      <div class="acc">
-        <article tabindex="0" style="--img:url(img/logistics.jpg)">
-          <div>
-            <h3>Logistics</h3>
-            <p>Sample: one live dashboard for every shipment.</p>
-          </div>
-        </article>
-        <article tabindex="0" style="--img:url(img/fintech.jpg)">
-          <div>
-            <h3>Fintech</h3>
-            <p>Sample: digital onboarding with automated checks.</p>
-          </div>
-        </article>
-        <article tabindex="0" style="--img:url(img/retail.jpg)">
-          <div>
-            <h3>Retail</h3>
-            <p>Sample: stock and sales in one system.</p>
-          </div>
-        </article>
-        <article tabindex="0" style="--img:url(img/health.jpg)">
-          <div>
-            <h3>Health</h3>
-            <p>Sample: appointment booking for clinics.</p>
-          </div>
-        </article>
-      </div>
+      <h2>Our projects</h2>
+      <!-- One <article class="case"> per project; even ones flip sides automatically. -->
+      <article class="case">
+        <div>
+          <span class="num">01</span>
+          <h3>Rentra</h3>
+          <p class="meta">Web app · Rental and point of sale · 2026</p>
+          <p>A cashier and rental system for businesses that rent out units or sell services by the session, such as
+            futsal courts, PlayStation rooms and barbershops.</p>
+          <ul class="tags">
+            <li>Cashier</li>
+            <li>Units and timer</li>
+            <li>Booking and queue</li>
+            <li>Members and promos</li>
+            <li>Reports</li>
+          </ul>
+        </div>
+        <figure class="frame">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="img/projects/rentra/kasir.PNG" width="1920" height="946" loading="lazy"
+            alt="Rentra cashier screen: a catalogue of rentals, timed units, services and products next to the current sale.">
+        </figure>
+      </article>
     </section>
 
     <section id="process">
-      <h2>How we work</h2>
+      <h2>Our process</h2>
       <ol class="timeline">
         <li>
           <div>
-            <h3>Discovery</h3>
-            <p>We map your goals, users and constraints before any code. 1–2 weeks.</p>
+            <h3>Consultation</h3>
+            <p>We learn what you need and what you want to achieve.</p>
           </div>
         </li>
         <li>
           <div>
-            <h3>Architecture</h3>
-            <p>We design the data, services and screens, and you approve the plan. 2 weeks.</p>
+            <h3>Analysis</h3>
+            <p>We work out the requirements and agree on the scope.</p>
           </div>
         </li>
         <li>
           <div>
-            <h3>Sprints</h3>
-            <p>We build in short cycles and show working software after each one. 6–10 weeks.</p>
+            <h3>Design</h3>
+            <p>We design the screens and build a prototype you can click through.</p>
           </div>
         </li>
         <li>
           <div>
-            <h3>Launch and support</h3>
-            <p>We release, monitor and fix what real use turns up. Ongoing.</p>
+            <h3>Development</h3>
+            <p>We build the website or system.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Testing</h3>
+            <p>We check that every feature works as agreed.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Deployment</h3>
+            <p>We launch the system and set it up for your team.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Maintenance</h3>
+            <p>We keep it running and help when something goes wrong.</p>
           </div>
         </li>
       </ol>
     </section>
 
-    <section class="quotes">
-      <h2>What clients say</h2>
-      <div class="wall">
-        <figure>
-          <div class="logo"><i aria-hidden="true"></i>Contoh Logistik</div>
-          <blockquote>“They showed us working screens in the second week.”</blockquote>
-          <figcaption><b>Rina Pratama</b>Operations Lead</figcaption>
-        </figure>
-        <figure>
-          <div class="logo"><i aria-hidden="true"></i>Contoh Finansial</div>
-          <blockquote>“Every sprint ended with something we could click.”</blockquote>
-          <figcaption><b>Budi Santoso</b>Product Manager</figcaption>
-        </figure>
-        <figure>
-          <div class="logo"><i aria-hidden="true"></i>Contoh Ritel</div>
-          <blockquote>“Our store staff learned the new system in one afternoon.”</blockquote>
-          <figcaption><b>Sari Wulandari</b>Head of Retail</figcaption>
-        </figure>
-      </div>
-      <button type="button" class="pause">Pause quotes</button>
-      <p>Sample quotes and companies, to be replaced with real ones.</p>
-    </section>
     <section class="cta" id="contact">
       <h2>Tell us what you need built</h2>
       <a class="btn" href="mailto:hello@company.example">Email us</a>
@@ -205,7 +201,7 @@
       <div>
         <div class="brand"><img src="img/logo/12-blok-logo-nama-warna.svg" alt="Digitanesia" width="176" height="40">
         </div>
-        <p>Web, mobile and AI software for growing teams. From first sketch to long-term support.</p>
+        <p>Websites, apps and business systems, from first consultation to ongoing support.</p>
         <nav class="social" aria-label="Social media">
           <a href="https://www.instagram.com/" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true">
               <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -223,10 +219,11 @@
       <div>
         <h2>Services</h2>
         <ul>
-          <li><a href="#services">Web apps</a></li>
+          <li><a href="#services">Web development</a></li>
+          <li><a href="#services">Software development</a></li>
+          <li><a href="#services">UI/UX design</a></li>
           <li><a href="#services">Mobile apps</a></li>
-          <li><a href="#services">Cloud and DevOps</a></li>
-          <li><a href="#services">AI and automation</a></li>
+          <li><a href="#services">IT support</a></li>
         </ul>
       </div>
       <div>

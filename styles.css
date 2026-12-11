@@ -154,88 +154,22 @@ header nav>.home {
   font-weight: 700
 }
 
-.stage {
-  width: min(560px, 100%);
-  aspect-ratio: 16/8;
-  margin: -3vw auto 32px;
+/* Draft mascot: the logo blocks as a character, standing on the wordmark */
+.mascot {
+  display: block;
   position: relative;
-  border-radius: 16px;
-  background: var(--bg);
-  border: 1px solid #0001;
-  box-shadow: 0 40px 60px -30px #0004;
-  display: grid;
-  place-items: center
+  width: min(340px, 78%);
+  height: auto;
+  margin: -4vw auto 24px
+}
+
+.mascot .wave {
+  transform-box: fill-box;
+  transform-origin: 100% 100%
 }
 
 .hero p {
   margin: 0 auto 24px
-}
-
-.product {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  border-radius: inherit;
-  overflow: hidden;
-  text-align: left
-}
-
-.product aside {
-  width: 23%;
-  background: var(--ink);
-  padding: 28px 20px
-}
-
-.product aside .line {
-  background: #3a5757
-}
-
-.product aside .line:first-child {
-  background: var(--acc)
-}
-
-.product>div {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 7% 5% 6%;
-  font: 700 18px var(--display);
-  color: var(--ink)
-}
-
-.product .bars {
-  height: 60%
-}
-
-.scene {
-  position: relative;
-  max-width: 900px;
-  margin: 0 auto
-}
-
-.layer {
-  font-weight: 600;
-  position: absolute;
-  z-index: 2;
-  width: 170px;
-  padding: 20px;
-  border-radius: 16px;
-  background: #ffffffbf;
-  backdrop-filter: blur(14px);
-  box-shadow: 0 24px 48px -20px #0006;
-  color: var(--muted);
-  font-size: 14px
-}
-
-.layer.a {
-  left: 20px;
-  top: 35%
-}
-
-.layer.b {
-  right: 20px;
-  top: 55%
 }
 
 .hero::before {
@@ -263,324 +197,124 @@ header nav>.home {
   padding-left: 48px
 }
 
-/* What we do */
-.bento {
-  position: relative;
+/* Our services: a numbered index, same two-digit numbers as the projects */
+.services {
+  list-style: none;
+  padding: 0;
+  border-bottom: 1px solid var(--rule)
+}
+
+.services li {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: 272px;
-  gap: 16px
+  grid-template-columns: 64px 5fr 4fr;
+  gap: 8px 32px;
+  align-items: baseline;
+  padding-block: 32px;
+  border-top: 1px solid var(--rule)
 }
 
-.bento article {
-  background: var(--soft);
-  border-radius: 20px;
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  position: relative;
-  overflow: hidden
+.services .num {
+  margin: 0
 }
 
-.bento .big {
-  grid-area: span 2/span 2;
-  background: var(--ink);
-  color: var(--bg)
+.services h3 {
+  font-size: clamp(26px, 3.2vw, 40px);
+  font-weight: 500
 }
 
-.bento .big p,
-.bento .hi p {
-  color: inherit
-}
-
-.bento .wide {
-  grid-column: span 2
-}
-
-.bento .hi {
-  background: var(--acc);
-  color: var(--on-acc)
-}
-
-.bento .tint {
-  background: color-mix(in srgb, var(--acc) 14%, #fff)
-}
-
-.mock {
-  position: absolute;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.4;
+.services a {
   color: var(--ink);
-  transition: translate .25s ease, transform .25s ease
+  text-decoration: underline;
+  text-underline-offset: 3px
 }
 
-.card {
-  background: #fff;
-  border-radius: 14px;
-  box-shadow: 0 14px 28px -12px #0004
-}
-
-.bars {
-  display: flex;
-  align-items: flex-end;
-  gap: 12px;
-  height: 124px
-}
-
-.bars i {
-  flex: 1;
-  max-width: 36px;
-  border-radius: 6px 6px 0 0;
-  background: color-mix(in srgb, var(--acc) 20%, #fff)
-}
-
-.bars i:last-child {
-  background: var(--acc)
-}
-
-.web {
-  left: 40px;
-  right: 24px;
-  top: 150px;
-  bottom: 0;
-  border-radius: 16px 16px 0 0;
-  background: #ffffff1f
-}
-
-.web>div {
-  position: absolute;
-  inset: 26px -8px 0 32px;
-  display: flex;
-  border-radius: 16px 16px 0 0;
-  overflow: hidden;
-  background: #fff;
-  box-shadow: -8px 20px 48px #0006
-}
-
-.web aside {
-  width: 110px;
-  flex: none;
-  background: var(--soft);
-  padding: 48px 16px
-}
-
-.line {
-  display: block;
-  height: 10px;
-  border-radius: 5px;
-  background: #c5d0cf;
-  margin-bottom: 14px
-}
-
-.web>div>div {
-  flex: 1;
-  min-width: 0;
-  padding: 44px 20px 0
-}
-
-.tiles {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 28px
-}
-
-.tiles div {
-  flex: 1;
-  max-width: 130px;
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  padding: 10px 12px;
-  font-weight: 400
-}
-
-.tiles b {
-  display: block;
-  font: 700 22px var(--display)
-}
-
-.tiles div+div {
-  background: var(--acc);
-  color: var(--on-acc);
-  border-color: var(--acc)
-}
-
-.pipe {
-  left: 28px;
-  right: 28px;
-  top: 132px;
-  display: flex;
-  align-items: center
-}
-
-.pipe span {
-  padding: 11px 24px
-}
-
-.pipe i {
-  flex: 1;
-  height: 2px;
-  background: var(--acc)
-}
-
-.log {
-  left: 32%;
-  right: 24px;
-  top: 200px;
-  bottom: -14px;
-  padding: 14px 20px;
-  border-radius: 12px;
-  background: var(--ink);
-  color: #fff;
-  font: 13px/1.8 ui-monospace, monospace;
-  white-space: nowrap;
-  overflow: hidden
-}
-
-.phone {
-  left: calc(50% - 80px);
-  top: 124px;
-  width: 160px;
-  height: 300px;
-  padding: 8px;
-  border-radius: 30px;
-  background: var(--ink);
-  box-shadow: 0 16px 32px #0004
-}
-
-.phone>div {
-  height: 100%;
-  border-radius: 23px;
-  background: #fff;
-  padding: 34px 12px
-}
-
-.phone i {
-  display: block;
-  height: 24px;
-  margin-top: 8px;
-  border-radius: 8px;
-  background: var(--soft)
-}
-
-.phone i:first-child {
-  height: 56px;
-  margin: 0 0 12px;
-  background: var(--acc);
-  border-radius: 12px
-}
-
-.spark {
-  left: 28px;
-  bottom: 32px;
-  width: calc(100% - 56px);
-  height: 90px;
-  fill: none;
-  stroke: var(--on-acc);
-  stroke-width: 4
-}
-
-.flow {
-  left: 28px;
-  right: 28px;
-  top: 130px;
-  display: flex;
-  gap: clamp(10px, 3vw, 34px)
-}
-
-.flow span {
-  flex: 1;
-  max-width: 150px;
-  height: 100px;
-  display: flex;
-  align-items: flex-end;
-  padding: 16px
-}
-
-.flow span:nth-child(2) {
-  margin-top: 16px;
-  background: var(--ink);
-  color: #fff
-}
-
-.chips {
-  left: 28px;
-  right: 28px;
-  top: 132px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px
-}
-
-.chips span {
-  padding: 10px 20px;
-  border-radius: 99px
-}
-
-.pipe span:last-child,
-.flow span:last-child,
-.chips span:last-child {
-  background: var(--acc);
-  color: var(--on-acc)
+.services a:hover {
+  text-decoration-thickness: 2px
 }
 
 /* Projects */
-.acc {
+.case {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 56px;
+  align-items: center
+}
+
+.case+.case {
+  margin-top: 96px
+}
+
+.case:nth-of-type(even) {
+  grid-template-columns: 7fr 5fr
+}
+
+.case:nth-of-type(even) .frame {
+  order: -1
+}
+
+.num {
+  display: block;
+  margin-bottom: 12px;
+  font: 700 14px var(--display);
+  letter-spacing: .08em;
+  color: var(--muted)
+}
+
+.case h3 {
+  font-size: clamp(28px, 3vw, 40px);
+  margin-bottom: 8px
+}
+
+.case .meta {
+  margin-bottom: 16px;
+  font-weight: 600;
+  color: var(--ink)
+}
+
+.tags {
+  list-style: none;
+  padding: 0;
   display: flex;
-  gap: 12px;
-  height: 480px
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px
 }
 
-.acc article {
-  flex: 1;
-  min-width: 0;
-  position: relative;
+.tags li {
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: var(--soft);
+  font-size: 14px;
+  font-weight: 600
+}
+
+.frame {
+  border-radius: 16px;
   overflow: hidden;
-  border-radius: 20px;
-  color: #fff;
-  background: linear-gradient(transparent 45%, #000d), var(--img) center/cover;
-  transition: flex-grow .45s ease
+  background: var(--bg);
+  border: 1px solid #0001;
+  box-shadow: 0 40px 60px -30px #0004;
+  transition: transform .3s ease
 }
 
-.acc article:hover,
-.acc article:focus,
-.acc:not(:has(article:hover, article:focus)) article:first-child {
-  flex-grow: 4
-}
-
-.acc article>div {
-  position: absolute;
-  inset: 0;
+.frame .bar {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 24px;
-  background: linear-gradient(#000b, transparent 35%, transparent 60%, #000c)
+  gap: 6px;
+  padding: 12px 16px;
+  background: var(--soft)
 }
 
-.acc h3 {
-  font-size: 20px
+.frame .bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #c5d0cf
 }
 
-.acc p {
-  color: #fff;
-  align-self: flex-end;
-  text-align: right;
-  flex: none;
-  width: 300px;
-  max-width: none;
-  max-height: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition: opacity .25s, max-height .25s
-}
-
-.acc article:hover p,
-.acc article:focus p,
-.acc:not(:has(article:hover, article:focus)) article:first-child p {
-  opacity: 1;
-  max-height: 5em
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto
 }
 
 /* How we work */
@@ -674,142 +408,6 @@ header nav>.home {
 #process {
   background: var(--ink);
   color: #fff
-}
-
-/* Client quotes (ticker only with JS and motion allowed) */
-.quotes {
-  background: var(--soft);
-  padding-bottom: 48px;
-  overflow-x: clip
-}
-
-.quotes>p {
-  margin-top: 16px;
-  font-size: 13px
-}
-
-.wall {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px
-}
-
-.wall figure {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding: 28px;
-  border-radius: 20px;
-  background: var(--bg)
-}
-
-.wall .logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font: 700 18px var(--display)
-}
-
-.wall .logo i {
-  width: 20px;
-  height: 20px;
-  border-radius: 6px;
-  background: var(--acc)
-}
-
-.wall figure:nth-child(2) .logo i {
-  border-radius: 50%
-}
-
-.wall figure:nth-child(3) .logo i {
-  transform: rotate(45deg) scale(.8);
-  border-radius: 3px
-}
-
-.wall blockquote {
-  font: 500 22px/1.35 var(--display)
-}
-
-.wall figcaption {
-  margin-top: auto;
-  font-size: 14px;
-  color: var(--muted)
-}
-
-.wall figcaption b {
-  display: block;
-  color: var(--ink)
-}
-
-.pause {
-  display: none
-}
-
-.ticker .pause {
-  display: inline-block;
-  margin-top: 16px;
-  margin-right: 16px;
-  min-height: 44px;
-  padding: 0 20px;
-  border: 1px solid var(--rule);
-  border-radius: 99px;
-  background: var(--bg);
-  color: var(--ink);
-  font: 600 14px var(--body);
-  cursor: pointer
-}
-
-.ticker .wall {
-  display: block;
-  position: relative;
-  overflow: hidden;
-  margin-inline: calc(50% - 50vw);
-  padding-block: 8px;
-  mask-image: linear-gradient(90deg, #0000, #000 10% 90%, #0000)
-}
-
-.ticker .track {
-  display: flex;
-  width: max-content;
-  animation: ticker 48s linear infinite
-}
-
-.ticker figure {
-  width: 320px;
-  margin-right: 16px;
-  transition: transform .4s, box-shadow .4s
-}
-
-.ticker figure:hover {
-  transform: scale(1.02);
-  box-shadow: 0 8px 30px #00000014
-}
-
-.ticker .wall:hover .track,
-.ticker.paused .track,
-.ticker.offscreen .track {
-  animation-play-state: paused
-}
-
-.ticker .wall::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: #f2f3f38c;
-  opacity: 0;
-  transition: opacity .2s;
-  mask-image: radial-gradient(500px circle at var(--sx, 50%) var(--sy, 50%), transparent 20%, #000 80%)
-}
-
-.ticker .wall:hover::after {
-  opacity: 1
-}
-
-@keyframes ticker {
-  to {
-    transform: translateX(-50%)
-  }
 }
 
 /* Call to action */
@@ -987,10 +585,17 @@ footer svg {
 
 @media(max-width:800px) {
 
-  .about div,
-  .bento,
-  .wall {
+  .about div {
     grid-template-columns: 1fr
+  }
+
+  .services li {
+    grid-template-columns: 32px 1fr;
+    gap: 8px 12px
+  }
+
+  .services p {
+    grid-column: 2
   }
 
   .timeline::before,
@@ -1016,48 +621,19 @@ footer svg {
     margin-left: 0
   }
 
-  .layer,
-  .web aside {
-    display: none
-  }
-
   .about div p+p {
     border: 0;
     padding: 0
   }
 
-  .bento {
-    grid-auto-rows: auto
+  .case,
+  .case:nth-of-type(even) {
+    grid-template-columns: 1fr;
+    gap: 32px
   }
 
-  .bento .big,
-  .bento .wide {
-    grid-area: auto
-  }
-
-  .bento article {
-    min-height: 310px
-  }
-
-  .bento .big {
-    min-height: 400px
-  }
-
-  .acc {
-    flex-direction: column;
-    height: auto
-  }
-
-  .acc article {
-    flex: none !important;
-    height: 220px
-  }
-
-  .acc p {
-    opacity: 1 !important;
-    max-height: none !important;
-    width: auto;
-    max-width: 80%
+  .case:nth-of-type(even) .frame {
+    order: 0
   }
 }
 
@@ -1073,38 +649,26 @@ footer svg {
     overflow: hidden
   }
 
-  .scene {
-    perspective: 1100px
-  }
-
   .hero h1 {
     transform: translate3d(calc(var(--mx, 0)*-24px), calc(var(--y, 0)*.35px), 0)
   }
 
-  .stage {
-    transform: translateY(calc(var(--y, 0)*-.08px)) rotateX(calc(max(0, 20 - var(--y, 0)*.06)*1deg - var(--my, 0)*8deg)) rotateY(calc(var(--mx, 0)*12deg))
+  .mascot {
+    transform: translate3d(calc(var(--mx, 0)*20px), calc(var(--y, 0)*-.1px), 0)
   }
 
-  .layer.a {
-    transform: translate3d(calc(var(--mx, 0)*40px), calc(var(--y, 0)*-.3px), 0) rotateY(14deg)
+  /* Eyes follow the pointer; the wave plays twice on load, then stops (no endless loop) */
+  .mascot .pupils {
+    transform: translate(calc(var(--mx, 0)*6px), calc(var(--my, 0)*6px));
+    transition: transform .15s
   }
 
-  .layer.b {
-    transform: translate3d(calc(var(--mx, 0)*56px), calc(var(--y, 0)*-.5px), 0) rotateY(-14deg)
+  .mascot .wave {
+    animation: wave 1.4s ease-in-out .6s 2
   }
 
-  .bento {
-    perspective: 1200px
-  }
-
-  .bento article:hover .mock {
-    translate: 0 -8px;
-    transform: perspective(800px) rotateX(calc(var(--ty, 0)*-10deg)) rotateY(calc(var(--tx, 0)*12deg))
-  }
-
-  .bento article {
-    transform: translateY(calc((1 - var(--p, 1))*80px)) rotateX(calc((1 - var(--p, 1))*22deg));
-    opacity: var(--p, 1)
+  .case:hover .frame {
+    transform: perspective(1000px) rotateX(calc(var(--ty, 0)*-6deg)) rotateY(calc(var(--tx, 0)*8deg))
   }
 
   .timeline li>div {
@@ -1115,25 +679,6 @@ footer svg {
   .timeline li:nth-child(even) {
     --r: -28deg
   }
-
-  .anim .step {
-    animation: pop .5s ease both paused;
-    animation-delay: calc(.15s + var(--i)*.14s)
-  }
-
-  .anim .bars .step {
-    animation-name: grow;
-    transform-origin: bottom
-  }
-
-  .anim .spark path {
-    stroke-dasharray: 1;
-    animation: draw 1.4s .2s ease both paused
-  }
-
-  .anim article.play :is(.step, .spark path) {
-    animation-play-state: running
-  }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -1143,21 +688,13 @@ footer svg {
   }
 }
 
-@keyframes pop {
-  from {
-    opacity: 0;
-    translate: 0 16px
+@keyframes wave {
+  25%,
+  75% {
+    rotate: -22deg
   }
-}
 
-@keyframes grow {
-  from {
-    scale: 1 0
-  }
-}
-
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1
+  50% {
+    rotate: 10deg
   }
 }
