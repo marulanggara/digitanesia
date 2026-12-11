@@ -52,7 +52,7 @@ On `ink`: headings `#FFFFFF`, body `#CFE3E0`. Body text must reach 4.5:1 contras
 ## 6. Page order
 
 1. Navbar: sticky, becomes a floating pill after 40px of scroll.
-2. Hero: wordmark, then the mascot (draft, inline SVG built from the four logo blocks), one tagline, one button. See `TODO.md`.
+2. Hero: wordmark, then Digimasc (the chibi mascot, `img/mascot/digimasc.jpg`, blended onto the light hero with `multiply`), one tagline, one button.
 3. About: two text columns.
 4. Our services: a numbered list of the five services (two-digit number, large Jost 500 name, one line), separated by thin rules. Static: no cards, mockups or motion.
 5. Our projects: one row per project (`<article class="case">`): number, name, type · field · year, one sentence, feature chips, and one screenshot in a browser frame that tilts on hover. Rows alternate sides; stacked below 800px. Screenshots go in `img/projects/<name>/`, all taken at the same window size with real-looking data.
@@ -63,4 +63,4 @@ On `ink`: headings `#FFFFFF`, body `#CFE3E0`. Body text must reach 4.5:1 contras
 
 ## 7. Motion
 
-Scroll parallax on the hero wordmark and mascot; the mascot's eyes follow the pointer and it waves twice on load, then stops. A small tilt on project screenshots and the timeline entrance. All motion is off with reduced motion.
+Scroll parallax on the hero wordmark and Digimasc, a small tilt on project screenshots, and the timeline entrance. All motion is off with reduced motion.

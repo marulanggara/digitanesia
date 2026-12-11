@@ -154,18 +154,14 @@ header nav>.home {
   font-weight: 700
 }
 
-/* Draft mascot: the logo blocks as a character, standing on the wordmark */
+/* Digimasc. The image has a white background; multiply drops it on the light hero */
 .mascot {
   display: block;
   position: relative;
-  width: min(340px, 78%);
+  width: min(380px, 80%);
   height: auto;
-  margin: -4vw auto 24px
-}
-
-.mascot .wave {
-  transform-box: fill-box;
-  transform-origin: 100% 100%
+  margin: -3vw auto 16px;
+  mix-blend-mode: multiply
 }
 
 .hero p {
@@ -657,16 +653,6 @@ footer svg {
     transform: translate3d(calc(var(--mx, 0)*20px), calc(var(--y, 0)*-.1px), 0)
   }
 
-  /* Eyes follow the pointer; the wave plays twice on load, then stops (no endless loop) */
-  .mascot .pupils {
-    transform: translate(calc(var(--mx, 0)*6px), calc(var(--my, 0)*6px));
-    transition: transform .15s
-  }
-
-  .mascot .wave {
-    animation: wave 1.4s ease-in-out .6s 2
-  }
-
   .case:hover .frame {
     transform: perspective(1000px) rotateX(calc(var(--ty, 0)*-6deg)) rotateY(calc(var(--tx, 0)*8deg))
   }
@@ -685,16 +671,5 @@ footer svg {
   * {
     transition: none !important;
     scroll-behavior: auto !important
-  }
-}
-
-@keyframes wave {
-  25%,
-  75% {
-    rotate: -22deg
-  }
-
-  50% {
-    rotate: 10deg
   }
 }

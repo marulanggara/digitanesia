@@ -30,52 +30,8 @@
   <main id="main">
     <section class="hero">
       <h1>DIGITANESIA</h1>
-      <!-- Draft mascot: the four logo blocks as one character. See TODO.md before final. -->
-      <svg class="mascot" viewBox="0 0 360 340" width="360" height="340" role="img"
-        aria-label="The Digitanesia mascot, built from the four blocks of the logo, waving hello">
-        <defs>
-          <linearGradient id="m-green" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#4FBF9C" />
-            <stop offset="1" stop-color="#2E9E7E" />
-          </linearGradient>
-          <linearGradient id="m-dark" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#2A5A50" />
-            <stop offset="1" stop-color="#0B2A24" />
-          </linearGradient>
-          <filter id="m-blur"><feGaussianBlur stdDeviation="3" /></filter>
-          <rect id="m-sq" width="30" height="30" rx="3" />
-          <rect id="m-bar" x="8" y="46" width="30" height="66" rx="3" />
-          <path id="m-dee" d="M49 46H79A33 33 0 0 1 79 112H49a3 3 0 0 1-3-3V49a3 3 0 0 1 3-3Z" />
-          <!-- Depth: the front shape swept 5 units right and 4 down -->
-          <g id="m-side-sq"><use href="#m-sq" x="1" y=".8" /><use href="#m-sq" x="2" y="1.6" /><use href="#m-sq" x="3" y="2.4" /><use href="#m-sq" x="4" y="3.2" /><use href="#m-sq" x="5" y="4" /></g>
-          <g id="m-side-bar"><use href="#m-bar" x="1" y=".8" /><use href="#m-bar" x="2" y="1.6" /><use href="#m-bar" x="3" y="2.4" /><use href="#m-bar" x="4" y="3.2" /><use href="#m-bar" x="5" y="4" /></g>
-          <g id="m-side-dee"><use href="#m-dee" x="1" y=".8" /><use href="#m-dee" x="2" y="1.6" /><use href="#m-dee" x="3" y="2.4" /><use href="#m-dee" x="4" y="3.2" /><use href="#m-dee" x="5" y="4" /></g>
-        </defs>
-        <g transform="translate(70 34) scale(2.2)">
-          <ellipse cx="62" cy="127" rx="64" ry="6" fill="#0F2A2A" opacity=".16" filter="url(#m-blur)" />
-          <ellipse cx="25" cy="119" rx="11" ry="5" fill="#0B2A24" />
-          <ellipse cx="79" cy="119" rx="13" ry="5" fill="#0B2A24" />
-          <g class="wave">
-            <path d="M10 68C-2 64-9 52-7 38" fill="none" stroke="#0B2A24" stroke-width="6" stroke-linecap="round" />
-            <circle cx="-7" cy="34" r="5.5" fill="url(#m-green)" />
-          </g>
-          <path d="M110 82C121 88 124 98 120 106" fill="none" stroke="#0B2A24" stroke-width="6" stroke-linecap="round" />
-          <circle cx="120" cy="109" r="5.5" fill="url(#m-green)" />
-          <g transform="translate(82 8)"><use href="#m-side-sq" fill="#04120F" /><use href="#m-sq" fill="url(#m-dark)" /></g>
-          <g transform="translate(8 8)"><use href="#m-side-sq" fill="#1E6E57" /><use href="#m-sq" fill="url(#m-green)" /></g>
-          <use href="#m-side-bar" fill="#04120F" />
-          <use href="#m-bar" fill="url(#m-dark)" />
-          <use href="#m-side-dee" fill="#04120F" />
-          <use href="#m-dee" fill="url(#m-dark)" />
-          <ellipse cx="68" cy="74" rx="7" ry="8" fill="#fff" />
-          <ellipse cx="89" cy="74" rx="7" ry="8" fill="#fff" />
-          <g class="pupils" fill="#0B2A24">
-            <circle cx="69" cy="75" r="3.4" />
-            <circle cx="90" cy="75" r="3.4" />
-          </g>
-          <path d="M71 92Q78.5 99 86 92" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" />
-        </g>
-      </svg>
+      <img class="mascot" src="img/mascot/digimasc.jpg" width="760" height="760" fetchpriority="high"
+        alt="Digimasc, the Digitanesia mascot: a chibi developer in a teal hoodie placing the last block on a stack of teal and dark green blocks.">
       <p>We design and build websites, apps and business systems.</p>
       <a class="btn" href="#projects">See our projects</a>
     </section>
