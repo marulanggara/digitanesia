@@ -43,7 +43,7 @@ On `ink`: headings `#FFFFFF`, body `#CFE3E0`. Body text must reach 4.5:1 contras
 
 ## 5. Background
 
-- **Hero:** white to `soft` gradient, two accent glows (about 22% opacity), 24px dot grid fading downward.
+- **Hero:** white to `soft` gradient, two accent glows (about 22% opacity). No dot grid: the Digimasc scene is the texture.
 - **How we work:** solid `ink`.
 - **Call to action:** on `soft`, heading left and button right.
 - **Glass:** only the scrolled navbar uses white at 75% with 14px blur.
@@ -52,7 +52,7 @@ On `ink`: headings `#FFFFFF`, body `#CFE3E0`. Body text must reach 4.5:1 contras
 ## 6. Page order
 
 1. Navbar: sticky, becomes a floating pill after 40px of scroll.
-2. Hero: wordmark, then Digimasc (the chibi mascot, transparent `img/mascot/digimasc.png`) in front of it, head over the lower half of the letters; one tagline, one button.
+2. Hero: wordmark, then the Digimasc scene (`img/mascot/digimasc-scene.png`, 3D render v1 from Figma: Digimasc on two blocks with a laptop, next to a browser, phone and bar chart built from blocks, on a block plinth) just under the letters, overlapping them only a little so the phone in the image does not cover them; one tagline, one button.
 3. About: two text columns.
 4. Our services: a numbered list of the five services (two-digit number, large Jost 500 name, one line), separated by thin rules. Static: no cards, mockups or motion.
 5. Our projects: one row per project (`<article class="case">`): number, name, type · field · year, one sentence, feature chips, and one screenshot in a browser frame that tilts on hover. Rows alternate sides; stacked below 800px. Screenshots go in `img/projects/<name>/`, all taken at the same window size with real-looking data.
@@ -63,4 +63,4 @@ On `ink`: headings `#FFFFFF`, body `#CFE3E0`. Body text must reach 4.5:1 contras
 
 ## 7. Motion
 
-Scroll parallax on the hero wordmark and Digimasc. Digimasc pops up once on load, leans toward the pointer and hops once when hovered; nothing loops. A small tilt on project screenshots and the timeline entrance. All motion is off with reduced motion.
+Scroll parallax on the hero wordmark and the Digimasc scene. The scene pops up once on load and shifts a little with the pointer; no tilt or hop because it is one image. Nothing loops. A small tilt on project screenshots and the timeline entrance. All motion is off with reduced motion.
