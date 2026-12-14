@@ -174,15 +174,101 @@ header nav>.home {
   background: var(--soft)
 }
 
-.about div {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px
+.about-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px
 }
 
-.about div p+p {
+.about h2 {
+  max-width: 24ch;
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(32px, 4.4vw, 52px);
+  text-wrap: balance
+}
+
+/* 3x3 blocks, the logo's motif: ink and accent with accent tints. */
+.blocks {
+  display: grid;
+  grid-template-columns: repeat(3, 26px);
+  gap: 8px;
+  flex: none;
+  margin-top: 8px
+}
+
+.blocks i {
+  height: 26px;
+  border-radius: 4px
+}
+
+.blocks .a {
+  background: var(--acc)
+}
+
+.blocks .k {
+  background: var(--ink)
+}
+
+.blocks .t1 {
+  background: color-mix(in srgb, var(--acc) 18%, var(--soft))
+}
+
+.blocks .t2 {
+  background: color-mix(in srgb, var(--acc) 60%, var(--soft))
+}
+
+.blocks .t3 {
+  background: color-mix(in srgb, var(--acc) 40%, var(--soft))
+}
+
+.about-copy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin-top: 64px
+}
+
+.about-copy p {
+  font-size: 18px;
+  line-height: 1.55
+}
+
+.about-copy p+p {
   border-left: 1px solid var(--ink);
   padding-left: 48px
+}
+
+.about-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 48px;
+  list-style: none;
+  padding: 0;
+  margin-top: 48px;
+  font-weight: 500
+}
+
+.about-points li {
+  display: flex;
+  align-items: center;
+  gap: 12px
+}
+
+.about-points svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: var(--acc);
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round
+}
+
+.about-points circle {
+  stroke: none
 }
 
 /* Our services: a numbered index, same two-digit numbers as the projects */
@@ -573,8 +659,9 @@ footer svg {
 
 @media(max-width:800px) {
 
-  .about div {
-    grid-template-columns: 1fr
+  .about-copy {
+    grid-template-columns: 1fr;
+    margin-top: 40px
   }
 
   .services li {
@@ -609,7 +696,7 @@ footer svg {
     margin-left: 0
   }
 
-  .about div p+p {
+  .about-copy p+p {
     border: 0;
     padding: 0
   }
@@ -649,7 +736,93 @@ footer svg {
   }
 
   .case:hover .frame {
-    transform: perspective(1000px) rotateX(calc(var(--ty, 0)*-6deg)) rotateY(calc(var(--tx, 0)*8deg))
+    transform: perspective(1000px) rotateX(calc(var(--ty, 0)*-6deg)) rotateY(calc(var(--tx, 0)*8deg));
+    box-shadow: 0 50px 70px -30px #0006
+  }
+
+  /* The screenshot drifts the opposite way to the tilt, so the screen feels deeper than the frame. */
+  .frame img {
+    transition: transform .4s cubic-bezier(.23, 1, .32, 1)
+  }
+
+  .case:hover .frame img {
+    transform: scale(1.05) translate(calc(var(--tx, 0)*-2%), calc(var(--ty, 0)*-2%))
+  }
+
+  /* Tags hop up one after another when the case is hovered. */
+  .tags li {
+    transition: transform .25s cubic-bezier(.23, 1, .32, 1), background-color .2s ease
+  }
+
+  .case:hover .tags li {
+    transform: translateY(-3px);
+    background: color-mix(in srgb, var(--acc) 22%, var(--soft))
+  }
+
+  .case:hover .tags li:nth-child(2) { transition-delay: 40ms }
+  .case:hover .tags li:nth-child(3) { transition-delay: 80ms }
+  .case:hover .tags li:nth-child(4) { transition-delay: 120ms }
+  .case:hover .tags li:nth-child(5) { transition-delay: 160ms }
+
+  /* Services: the row's top rule is redrawn in the accent from the left, the title steps right and the number
+     darkens, so the hovered row reads as the current one. */
+  .services li {
+    position: relative
+  }
+
+  .services li::before {
+    content: "";
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 2px;
+    background: var(--acc);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .45s cubic-bezier(.23, 1, .32, 1)
+  }
+
+  .services h3 {
+    transition: translate .3s cubic-bezier(.23, 1, .32, 1)
+  }
+
+  .services .num,
+  .services p {
+    transition: color .25s ease
+  }
+
+  .services li:hover::before,
+  .services li:focus-within::before {
+    transform: scaleX(1)
+  }
+
+  .services li:hover h3,
+  .services li:focus-within h3 {
+    translate: 12px 0
+  }
+
+  .services li:hover .num,
+  .services li:hover p,
+  .services li:focus-within .num,
+  .services li:focus-within p {
+    color: var(--ink)
+  }
+
+  @supports (animation-timeline: view()) {
+    .services li {
+      animation: frame-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%
+    }
+  }
+
+  /* Scroll reveal, once, where the browser supports scroll-driven animation. Uses translate and opacity so it
+     does not fight the tilt transform. */
+  @supports (animation-timeline: view()) {
+    .case .frame {
+      animation: frame-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%
+    }
   }
 
   .timeline li>div {
@@ -669,6 +842,13 @@ footer svg {
   }
 }
 
+
+@keyframes frame-in {
+  from {
+    opacity: 0;
+    translate: 0 48px
+  }
+}
 
 @keyframes mascot-in {
   from {
