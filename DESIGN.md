@@ -28,7 +28,7 @@ On `ink`: headings `#FFFFFF`, body `#CFE3E0`. Body text must reach 4.5:1 contras
 
 | Style  | Size                  |
 | :----- | :-------------------- |
-| Hero wordmark | 56–184px (13vw) |
+| Hero headline | 44–88px (6vw), 12vw when stacked |
 | H2     | 32–48px               |
 | H3     | 22px                  |
 | Quote  | 24–36px, Jost 500     |
@@ -52,15 +52,15 @@ On `ink`: headings `#FFFFFF`, body `#CFE3E0`. Body text must reach 4.5:1 contras
 ## 6. Page order
 
 1. Navbar: sticky, becomes a floating pill after 40px of scroll.
-2. Hero: wordmark, then the Digimasc scene (`img/mascot/digimasc-scene.png`, 3D render v1 from Figma: Digimasc on two blocks with a laptop, next to a browser, phone and bar chart built from blocks, on a block plinth) just under the letters, overlapping them only a little so the phone in the image does not cover them; one tagline, one button.
+2. Hero: two columns. Left: headline "Make digital work better." (second line in deep teal), tagline, two buttons: "See our projects" (to Projects) and "Start a project" (to Contact, outlined). Right: the Digimasc scene (`img/mascot/digimasc-scene.png`). Under both, a dark "What we build" band with three capabilities. Stacked on small screens, text first.
 3. About: two text columns.
 4. Our services: a numbered list of the five services (two-digit number, large Jost 500 name, one line), separated by thin rules. Static: no cards, mockups or motion.
 5. Our projects: one row per project (`<article class="case">`): number, name, type · field · year, one sentence, feature chips, and one screenshot in a browser frame that tilts on hover. Rows alternate sides; stacked below 800px. Screenshots go in `img/projects/<name>/`, all taken at the same window size with real-looking data.
-6. Our process: seven steps on an alternating timeline with a scroll progress line.
+6. Our process: dark section. Left: heading, one line of lead, a roadmap diagram and a four-phase flow. Right: the seven steps as a numbered list (first and last number highlighted).
 7. Call to action.
 8. Footer: brand with social links, four link columns, legal row.
 9. Back-to-top button after 600px.
 
 ## 7. Motion
 
-Scroll parallax on the hero wordmark and the Digimasc scene. The scene pops up once on load and shifts a little with the pointer; no tilt or hop because it is one image. Nothing loops. A small tilt on project screenshots and the timeline entrance. All motion is off with reduced motion.
+Scroll parallax on the Digimasc scene only; the hero text stays still. The scene pops up once on load and shifts a little with the pointer; no tilt or hop because it is one image. Nothing loops. A small tilt on project screenshots, and the roadmap line drawing itself once on scroll. All motion is off with reduced motion.

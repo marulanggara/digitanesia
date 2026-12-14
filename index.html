@@ -22,19 +22,34 @@
   <header>
     <nav><a class="home" href="#top"><img src="img/logo/12-blok-logo-nama-warna.svg" alt="Digitanesia" width="141"
           height="32"></a>
-      <div><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a></div><a
-        class="btn" href="#contact">Email us</a>
+      <div><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#process">Process</a></div><a
+        class="btn ghost" href="#contact">Email us <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
     </nav>
   </header>
 
   <main id="main">
     <section class="hero">
-      <h1>DIGITANESIA</h1>
+      <div class="hero-text">
+        <h1>Make digital <span>work better.</span></h1>
+        <p>We design and build websites, apps and business systems.</p>
+        <div class="actions">
+          <a class="btn" href="#projects">See our projects <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          <a class="btn ghost" href="#contact">Get in touch <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
       <img class="mascot" src="img/mascot/digimasc-scene.png" width="1100" height="890" fetchpriority="high"
         alt="Digimasc, the Digitanesia mascot, sits on a stack of teal and dark green blocks typing on a laptop, next to a browser window, a phone and a bar chart built from the same blocks.">
-
-      <p>We design and build websites, apps and business systems.</p>
-      <a class="btn" href="#projects">See our projects</a>
+      <div class="caps">
+        <div class="caps-title">
+          <span class="mono">Capabilities</span>
+          <h2>What we build</h2>
+        </div>
+        <ul role="list">
+          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9.5h18"/></svg></span><div><span class="mono">01</span><strong>Websites</strong><span>Marketing sites &amp; platforms</span></div></li>
+          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><div><span class="mono">02</span><strong>Apps</strong><span>Mobile &amp; web applications</span></div></li>
+          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/></svg></span><div><span class="mono">03</span><strong>Business systems</strong><span>Tools, workflows &amp; automation</span></div></li>
+        </ul>
+      </div>
     </section>
 
     <section class="about" id="about">
@@ -57,25 +72,35 @@
     </section>
 
     <section id="services">
-      <h2>Our services</h2>
+      <div class="svc-head">
+        <h2>Our services</h2>
+        <p>We design, build, and support digital products for businesses.</p>
+      </div>
       <ol class="services" role="list">
-        <li><span class="num" aria-hidden="true">01</span>
+        <li class="feature">
+          <div class="svc-top"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9.5h18M10.5 12.5l-2 2 2 2M13.5 12.5l2 2-2 2"/></svg></span><span class="cnt" aria-hidden="true">01 / 05</span></div>
+          <!-- Mini browser drawn in CSS: the product of this service, in the logo blocks colors. -->
+          <div class="mini" aria-hidden="true"><div class="win"><i></i><i></i><i></i><b></b><span class="l1"></span><span class="l2"></span><span class="l3"></span><em></em><u></u><u></u></div></div>
           <h3>Web development</h3>
           <p>Company websites, custom web applications and online stores.</p>
         </li>
-        <li><span class="num" aria-hidden="true">02</span>
+        <li>
+          <div class="svc-top"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/></svg></span><span class="cnt" aria-hidden="true">02 / 05</span><img class="pet" src="img/mascot/digimasc-sm.png" width="160" height="292" alt="" loading="lazy"></div>
           <h3>Software development</h3>
           <p>Custom software, enterprise systems and business applications, such as <a href="#projects">Rentra</a>.</p>
         </li>
-        <li><span class="num" aria-hidden="true">03</span>
+        <li>
+          <div class="svc-top"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 3.5l5.5 15 2.3-6.2 6.2-2.3z"/></svg></span><span class="cnt" aria-hidden="true">03 / 05</span></div>
           <h3>UI/UX design</h3>
           <p>Interface design, user experience and clickable prototypes.</p>
         </li>
-        <li><span class="num" aria-hidden="true">04</span>
+        <li>
+          <div class="svc-top"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="cnt" aria-hidden="true">04 / 05</span></div>
           <h3>Mobile app development</h3>
           <p>We design and build mobile apps.</p>
         </li>
-        <li><span class="num" aria-hidden="true">05</span>
+        <li>
+          <div class="svc-top"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H4zM17 14h3v5h-3zM20 19c0 1.5-2 2-5 2"/></svg></span><span class="cnt" aria-hidden="true">05 / 05</span><img class="pet wide" src="img/mascot/digimasc-scene-sm.png" width="320" height="259" alt="" loading="lazy"></div>
           <h3>IT solutions and support</h3>
           <p>IT consulting, maintenance and technical support, and help moving manual work into software.</p>
         </li>
@@ -109,56 +134,81 @@
     </section>
 
     <section id="process">
-      <h2>Our process</h2>
-      <ol class="timeline">
+      <div class="process-side">
+        <h2>Our process</h2>
+        <p class="lead">From the first conversation to ongoing support, here&#39;s what happens at each stage of your project.</p>
+        <!-- Two small diagrams that summarise the seven steps; decorative, the list on the right is the content. -->
+        <div class="panel" aria-hidden="true">
+          <div class="panel-head"><span>Project roadmap</span><span>7 stages</span></div>
+          <svg class="road" viewBox="0 0 352 156"><g class="grid"><path d="M23 6V150"/><path d="M74 6V150"/><path d="M125 6V150"/><path d="M176 6V150"/><path d="M227 6V150"/><path d="M278 6V150"/><path d="M329 6V150"/><path d="M0 30H352"/><path d="M0 62H352"/><path d="M0 94H352"/><path d="M0 126H352"/></g><polyline class="path" pathLength="1" points="23,128 74,128 125,94 176,94 227,56 278,56 329,30"/><g class="dots"><circle cx="23" cy="128" r="4.5"/><circle cx="74" cy="128" r="4.5"/><circle cx="125" cy="94" r="4.5"/><circle cx="176" cy="94" r="4.5"/><circle cx="227" cy="56" r="4.5"/><circle cx="278" cy="56" r="4.5"/></g><circle class="halo" cx="329" cy="30" r="11"/><circle class="end" cx="329" cy="30" r="6"/></svg>
+          <div class="panel-foot"><span>Discovery</span><span>Ongoing support</span></div>
+        </div>
+        <div class="panel" aria-hidden="true">
+          <div class="panel-head"><span>Project flow</span><span>4 phases</span></div>
+          <ul class="flow">
+            <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="3"/><path d="M10 11h12M10 16h12M10 21h7"/></svg><span>Plan</span></li>
+            <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><rect x="18" y="5" width="9" height="9" rx="2"/><rect x="5" y="18" width="9" height="9" rx="2"/><rect x="18" y="18" width="9" height="9" rx="2"/></svg><span>Design</span></li>
+            <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="20" rx="3"/><path d="M4 12h24M9 18h9M9 22h6"/></svg><span>Build</span></li>
+            <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 26V18M14 26V13M21 26V8M4 26h24"/><circle cx="26" cy="5" r="1.5"/></svg><span>Launch</span></li>
+          </ul>
+        </div>
+      </div>
+      <ol class="steps" role="list">
         <li>
-          <div>
-            <h3>Consultation</h3>
-            <p>We learn what you need and what you want to achieve.</p>
-          </div>
+          <h3>Consultation</h3>
+          <p>We learn what you need and what you want to achieve.</p>
         </li>
         <li>
-          <div>
-            <h3>Analysis</h3>
-            <p>We work out the requirements and agree on the scope.</p>
-          </div>
+          <h3>Analysis</h3>
+          <p>We work out the requirements and agree on the scope.</p>
         </li>
         <li>
-          <div>
-            <h3>Design</h3>
-            <p>We design the screens and build a prototype you can click through.</p>
-          </div>
+          <h3>Design</h3>
+          <p>We design the screens and build a prototype you can click through.</p>
         </li>
         <li>
-          <div>
-            <h3>Development</h3>
-            <p>We build the website or system.</p>
-          </div>
+          <h3>Development</h3>
+          <p>We build the website or system.</p>
         </li>
         <li>
-          <div>
-            <h3>Testing</h3>
-            <p>We check that every feature works as agreed.</p>
-          </div>
+          <h3>Testing</h3>
+          <p>We check that every feature works as agreed.</p>
         </li>
         <li>
-          <div>
-            <h3>Deployment</h3>
-            <p>We launch the system and set it up for your team.</p>
-          </div>
+          <h3>Deployment</h3>
+          <p>We launch the system and set it up for your team.</p>
         </li>
         <li>
-          <div>
-            <h3>Maintenance</h3>
-            <p>We keep it running and help when something goes wrong.</p>
-          </div>
+          <h3>Maintenance</h3>
+          <p>We keep it running and help when something goes wrong.</p>
         </li>
       </ol>
     </section>
 
-    <section class="cta" id="contact">
-      <h2>Tell us what you need built</h2>
-      <a class="btn" href="mailto:hello@company.example">Email us</a>
+    <section class="reach" id="contact">
+      <div class="contact-side">
+        <h2>Tell us what you need built</h2>
+        <!-- Two chat bubbles; decorative. -->
+        <div class="chat" aria-hidden="true"><i></i><i></i></div>
+      </div>
+      <!-- No backend yet: submitting opens the visitor&#39;s email app with the fields filled in. -->
+      <form class="contact-form" action="mailto:hello@company.example?subject=Project%20inquiry" method="post" enctype="text/plain">
+        <h3>Let&#39;s start a conversation.</h3>
+        <p>Provide brief details to introduce your project.</p>
+        <div class="fields">
+          <label><span>First name <abbr title="required">*</abbr></span><input name="first_name" type="text" autocomplete="given-name" placeholder="Your first name" required></label>
+          <label><span>Last name <abbr title="required">*</abbr></span><input name="last_name" type="text" autocomplete="family-name" placeholder="Your last name" required></label>
+          <label><span>Job title</span><input name="job_title" type="text" autocomplete="organization-title" placeholder="Your job title"></label>
+          <label><span>Company name</span><input name="company" type="text" autocomplete="organization" placeholder="Your company"></label>
+          <label><span>Email <abbr title="required">*</abbr></span><input name="email" type="email" autocomplete="email" placeholder="name@company.com" required></label>
+          <label><span>Phone number</span><input name="phone" type="tel" autocomplete="tel" placeholder="Your phone number"></label>
+          <label class="full"><span>Message <abbr title="required">*</abbr></span><textarea name="message" rows="4" placeholder="Tell us a little about your project..." required></textarea></label>
+        </div>
+        <div class="form-foot">
+          <button class="btn dark" type="submit">Send message <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></button>
+          <span>* Required fields</span>
+        </div>
+      </form>
     </section>
   </main>
 
@@ -197,7 +247,7 @@
         <ul>
           <li><a href="#process">How we work</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Start a project</a></li>
+          <li><a href="#contact">Get in touch</a></li>
         </ul>
       </div>
       <div>
@@ -213,10 +263,10 @@
         <ul>
           <li><svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
-            </svg><a href="tel:+622200000000">+62 22 0000 0000</a></li>
+            </svg><a href="tel:+62895395070385">+62 8953 9507 0385</a></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M3 6h18v12H3zM3 7l9 6 9-6" />
-            </svg><a href="mailto:hello@company.example">hello@company.example</a></li>
+            </svg><a href="mailto:hello@digitanesia.com">hello@digitanesia.com</a></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11zM12 10h.01" />
             </svg>Jl. Contoh No. 12, Bandung</li>

@@ -132,6 +132,11 @@ header nav div {
   gap: 32px
 }
 
+header:not(.float) nav {
+  border-radius: 0;
+  border-bottom-color: var(--rule)
+}
+
 header nav div a,
 header nav>.home {
   display: flex;
@@ -141,32 +146,172 @@ header nav>.home {
 
 /* Hero */
 .hero {
-  text-align: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  gap: 24px 48px;
+  min-height: 100svh;
   position: relative;
   isolation: isolate;
   margin-top: -80px;
-  padding-block: 128px 96px;
+  padding-block: 128px 48px;
   background: radial-gradient(60% 55% at 8% 8%, color-mix(in srgb, var(--acc) 22%, transparent), transparent 70%), radial-gradient(45% 40% at 94% 52%, color-mix(in srgb, var(--acc) 22%, transparent), transparent 70%), linear-gradient(var(--bg), var(--soft))
 }
 
 .hero h1 {
-  font-size: clamp(40px, 12.5vw, 160px);
-  font-weight: 700
+  font-size: clamp(44px, 6vw, 88px);
+  font-weight: 700;
+  letter-spacing: -.035em
 }
 
-/* Digimasc scene (one transparent PNG: Digimasc on blocks with the browser, phone and chart he builds).
-   It overlaps the bottom of the wordmark a little; more and the phone in the image covers the letters. */
+.hero h1 span {
+  display: block;
+  color: color-mix(in srgb, var(--acc) 55%, var(--ink))
+}
+
+/* Digimasc scene (one transparent PNG: Digimasc on blocks with the browser, phone and chart he builds), right of the text. */
 .mascot {
   display: block;
   position: relative;
   z-index: 1;
   width: min(100%, 600px);
   height: auto;
-  margin: calc(-1 * clamp(20px, 4vw, 60px)) auto 24px
+  margin: 0 auto
 }
 
 .hero p {
-  margin: 0 auto 24px
+  margin: 8px 0 28px;
+  font-size: 22px
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round
+}
+
+.btn.ghost {
+  background: transparent;
+  border: 1.5px solid var(--ink);
+  padding-block: 10.5px
+}
+
+.btn.ghost:hover {
+  background: var(--ink);
+  color: var(--bg)
+}
+
+.btn.dark {
+  background: var(--ink);
+  color: var(--bg);
+  border: 0;
+  font: 600 16px var(--body)
+}
+
+.btn.dark:hover {
+  background: color-mix(in srgb, var(--ink) 80%, var(--acc))
+}
+
+/* What we build: a dark band at the foot of the hero. */
+.mono {
+  font: 500 11px ui-monospace, "Cascadia Mono", Consolas, monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--acc)
+}
+
+.caps {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 32px;
+  border-radius: 28px;
+  background: var(--ink);
+  color: var(--bg)
+}
+
+.caps h2 {
+  margin: 6px 0 0;
+  white-space: nowrap;
+  font-size: 24px
+}
+
+.caps ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+  padding: 0
+}
+
+.caps li {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding-inline: 20px;
+  border-left: 1px solid #ffffff26
+}
+
+.caps li div {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  color: #ffffffb3
+}
+
+.caps strong {
+  font: 600 18px var(--display);
+  color: var(--bg)
+}
+
+.caps .ico {
+  background: #ffffff14;
+  flex: none
+}
+
+.caps .ico svg {
+  stroke: var(--acc)
+}
+
+@media(max-width:900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    min-height: 0
+  }
+
+  .hero h1 {
+    font-size: clamp(44px, 12vw, 96px)
+  }
+
+  .caps,
+  .caps ul {
+    grid-template-columns: 1fr
+  }
+
+  .caps li {
+    border-left: 0;
+    padding: 12px 0
+  }
 }
 
 /* About */
@@ -271,29 +416,118 @@ header nav>.home {
   stroke: none
 }
 
-/* Our services: a numbered index, same two-digit numbers as the projects */
-.services {
-  list-style: none;
-  padding: 0;
-  border-bottom: 1px solid var(--rule)
+/* Our services: one feature card (web) and four smaller ones, Digimasc peeking out of two of them. */
+.svc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px 48px;
+  flex-wrap: wrap;
+  margin-bottom: 40px
 }
 
-.services li {
-  display: grid;
-  grid-template-columns: 64px 5fr 4fr;
-  gap: 8px 32px;
-  align-items: baseline;
-  padding-block: 32px;
-  border-top: 1px solid var(--rule)
-}
-
-.services .num {
+.svc-head h2 {
   margin: 0
 }
 
+.svc-head p {
+  max-width: 30ch;
+  margin-bottom: 8px
+}
+
+.services {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px
+}
+
+.services li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 215px;
+  padding: 24px;
+  border: 1px solid var(--rule);
+  border-radius: 28px;
+  background: var(--bg)
+}
+
+.services .feature {
+  grid-row: span 2;
+  background: color-mix(in srgb, var(--acc) 14%, var(--bg));
+  border-color: color-mix(in srgb, var(--acc) 30%, transparent)
+}
+
+.svc-top {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px
+}
+
+.ico {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--acc) 14%, var(--bg))
+}
+
+.feature .ico {
+  background: color-mix(in srgb, var(--acc) 20%, var(--bg))
+}
+
+.ico svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round
+}
+
+.cnt {
+  flex: 1;
+  text-align: center;
+  font: 700 12px var(--display);
+  letter-spacing: .08em;
+  color: var(--muted)
+}
+
+.feature .cnt {
+  text-align: right
+}
+
+.pet {
+  position: absolute;
+  top: 10px;
+  right: 18px;
+  height: 84px;
+  width: auto;
+  pointer-events: none;
+  transform-origin: 50% 100%
+}
+
+.pet.wide {
+  height: 68px;
+  top: 14px
+}
+
 .services h3 {
-  font-size: clamp(26px, 3.2vw, 40px);
-  font-weight: 500
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 8px
+}
+
+.feature h3 {
+  font-size: clamp(28px, 3vw, 36px)
+}
+
+.services p {
+  max-width: 34ch
 }
 
 .services a {
@@ -305,6 +539,92 @@ header nav>.home {
 .services a:hover {
   text-decoration-thickness: 2px
 }
+
+/* Mini browser in the feature card, drawn in the logo colors. */
+.mini {
+  flex: 1;
+  min-height: 170px;
+  margin-bottom: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background-color: color-mix(in srgb, var(--acc) 12%, var(--bg));
+  background-image: linear-gradient(color-mix(in srgb, var(--acc) 22%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--acc) 22%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px
+}
+
+.win {
+  position: relative;
+  width: 78%;
+  height: 72%;
+  max-width: 340px;
+  min-height: 120px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--acc) 35%, transparent);
+  box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--ink) 45%, transparent)
+}
+
+.win::before {
+  content: "";
+  position: absolute;
+  inset: 24px 0 auto;
+  height: 1px;
+  background: color-mix(in srgb, var(--acc) 25%, transparent)
+}
+
+.win i {
+  position: absolute;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--acc)
+}
+
+.win i:nth-of-type(1) { left: 10px }
+.win i:nth-of-type(2) { left: 20px; opacity: .55 }
+.win i:nth-of-type(3) { left: 30px; opacity: .3 }
+
+.win b {
+  position: absolute;
+  left: 4%;
+  top: 38px;
+  bottom: 14px;
+  width: 34%;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--acc) 45%, var(--ink))
+}
+
+.win span,
+.win em,
+.win u {
+  position: absolute;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--acc) 45%, var(--bg))
+}
+
+.win span {
+  left: 42%;
+  height: 5px
+}
+
+.win .l1 { top: 38px; width: 34%; background: color-mix(in srgb, var(--acc) 65%, var(--ink)) }
+.win .l2 { top: 50px; width: 50%; }
+.win .l3 { top: 60px; width: 42% }
+
+.win u {
+  bottom: 14px;
+  height: 18px;
+  width: 24%;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--acc) 22%, var(--bg))
+}
+
+.win u:nth-of-type(1) { left: 42% }
+.win u:nth-of-type(2) { left: 70% }
+
+.win em { display: none }
 
 /* Projects */
 .case {
@@ -391,113 +711,321 @@ header nav>.home {
   height: auto
 }
 
-/* How we work */
-.timeline {
-  position: relative;
+/* How we work: a dark section, a short summary on the left and the seven steps on the right. */
+#process {
+  background: var(--ink);
+  color: #fff;
+  display: grid;
+  grid-template-columns: minmax(0, 400px) 1fr;
+  gap: 64px;
+  align-items: start
+}
+
+#process h2 {
+  margin: 0 0 16px
+}
+
+#process .lead {
+  margin-bottom: 32px;
+  color: #cfe3e0
+}
+
+.panel {
+  padding: 24px;
+  border: 1px solid #ffffff26;
+  border-radius: 24px;
+  background: #ffffff0d
+}
+
+.panel+.panel {
+  margin-top: 20px
+}
+
+.panel-head,
+.panel-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font: 500 11px ui-monospace, "Cascadia Mono", Consolas, monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #cfe3e0
+}
+
+.panel-head span:last-child {
+  color: var(--acc)
+}
+
+.road {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 20px 0
+}
+
+.road .grid path {
+  stroke: #ffffff1a;
+  stroke-width: 1;
+  fill: none
+}
+
+.road .path {
+  fill: none;
+  stroke: var(--acc);
+  stroke-width: 2;
+  stroke-linejoin: round
+}
+
+.road .dots circle {
+  fill: var(--ink);
+  stroke: var(--acc);
+  stroke-width: 2
+}
+
+.road .halo {
+  fill: color-mix(in srgb, var(--acc) 30%, transparent)
+}
+
+.road .end {
+  fill: var(--acc)
+}
+
+.flow {
+  display: flex;
+  align-items: center;
+  gap: 0;
   list-style: none;
   padding: 0;
-  max-width: 960px;
-  margin: 0 auto;
-  counter-reset: step
+  margin: 16px 0 0
 }
 
-.timeline::before,
-.timeline::after {
+.flow li {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 4px 10px;
+  border: 1px solid #ffffff26;
+  border-radius: 14px;
+  background: #ffffff0d;
+  font: 500 11px ui-monospace, "Cascadia Mono", Consolas, monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #cfe3e0
+}
+
+.flow li+li {
+  margin-left: 14px
+}
+
+.flow li+li::before {
   content: "";
   position: absolute;
-  left: 50%;
-  top: 0;
-  width: 2px;
-  height: 100%;
-  margin-left: -1px;
-  background: #ffffff26
+  left: -10px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--acc)
 }
 
-.timeline::after {
-  background: var(--acc);
-  transform: scaleY(var(--line, 1));
-  transform-origin: top
+.flow svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: var(--acc);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round
 }
 
-.timeline li {
+.steps {
+  list-style: none;
+  padding: 0;
+  counter-reset: step;
+  border-top: 1px solid #ffffff26
+}
+
+.steps li {
   position: relative;
-  z-index: 1;
-  width: 50%;
-  padding: 0 56px 48px 0;
-  text-align: right;
-  counter-increment: step;
-  perspective: 900px
+  padding: 22px 0 22px 72px;
+  border-bottom: 1px solid #ffffff26;
+  counter-increment: step
 }
 
-.timeline li:nth-child(even) {
-  margin-left: 50%;
-  padding: 0 0 48px 56px;
-  text-align: left
-}
-
-.timeline li::before {
-  content: counter(step);
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
   position: absolute;
-  z-index: 1;
-  top: 20px;
-  right: -22px;
+  left: 0;
+  top: 22px;
   width: 44px;
   height: 44px;
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--ink);
+  background: #ffffff1a;
   color: #fff;
-  border: 2px solid #ffffff40;
-  font-weight: 600;
-  transition: background-color .25s, border-color .25s, color .25s
+  font: 600 13px var(--body);
+  transition: background-color .25s, color .25s
 }
 
-.timeline li:nth-child(even)::before {
-  right: auto;
-  left: -22px
-}
-
-.timeline li.on::before {
+.steps li:first-child::before,
+.steps li:last-child::before,
+.steps li:hover::before {
   background: var(--acc);
-  border-color: var(--acc);
   color: var(--on-acc)
 }
 
-.timeline li>div {
-  background: #ffffff0f;
-  border-radius: 20px;
-  padding: 24px 28px
+.steps h3 {
+  margin-bottom: 4px;
+  font-size: 24px;
+  font-weight: 600
 }
 
-.timeline p {
-  margin-left: auto;
+.steps p {
   color: #cfe3e0
 }
 
-.timeline li:nth-child(even) p {
-  margin-left: 0
-}
-
-#process {
-  background: var(--ink);
-  color: #fff
-}
-
-/* Call to action */
-.cta {
+/* Contact */
+.reach {
   background: var(--soft);
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 24px
+}
+
+.contact-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 32px;
+  border-radius: 28px;
+  border: 1px solid color-mix(in srgb, var(--acc) 30%, transparent);
+  background: color-mix(in srgb, var(--acc) 14%, var(--bg))
+}
+
+.contact-side h2 {
+  margin: 0;
+  font-size: clamp(36px, 3.6vw, 48px);
+  text-wrap: balance
+}
+
+.chat {
+  position: relative;
+  height: 170px;
+  border-radius: 14px;
+  background: var(--ink)
+}
+
+.chat i {
+  position: absolute;
+  width: 62%;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(var(--ink) 0 0) 14px 14px/55% 3px no-repeat, linear-gradient(var(--acc) 0 0) 14px 26px/35% 3px no-repeat, var(--bg)
+}
+
+.chat i:first-child {
+  left: 16px;
+  top: 22px
+}
+
+.chat i:last-child {
+  right: 16px;
+  bottom: 24px;
+  background: linear-gradient(var(--ink) 0 0) 14px 14px/55% 3px no-repeat, linear-gradient(var(--acc) 0 0) 14px 26px/35% 3px no-repeat, color-mix(in srgb, var(--acc) 40%, var(--bg))
+}
+
+.contact-form {
+  padding: 32px;
+  border-radius: 28px;
+  border: 1px solid var(--rule);
+  background: var(--bg)
+}
+
+.contact-form h3 {
+  font-size: 24px;
+  margin-bottom: 4px
+}
+
+.contact-form>p {
+  margin-bottom: 24px
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px
+}
+
+.fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 14px
+}
+
+.fields .full {
+  grid-column: 1/-1
+}
+
+.fields abbr {
+  text-decoration: none
+}
+
+.fields input,
+.fields textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 14px;
+  border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px var(--body)
+}
+
+.fields textarea {
+  min-height: 120px;
+  resize: vertical
+}
+
+.fields input:user-invalid,
+.fields textarea:user-invalid {
+  border-color: #b3261e
+}
+
+.form-foot {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 24px;
-  padding-block: 48px 96px
+  gap: 16px;
+  margin-top: 24px;
+  font-size: 13px;
+  color: var(--muted)
 }
 
-.cta h2 {
-  margin: 0;
-  text-wrap: balance
+@media(max-width:900px) {
+  .reach {
+    grid-template-columns: 1fr
+  }
+}
+
+@media(max-width:560px) {
+  .fields {
+    grid-template-columns: 1fr
+  }
+
+  .contact-form,
+  .contact-side {
+    padding: 24px
+  }
 }
 
 /* Footer and back to top */
@@ -664,36 +1192,18 @@ footer svg {
     margin-top: 40px
   }
 
-  .services li {
-    grid-template-columns: 32px 1fr;
-    gap: 8px 12px
+  .services {
+    grid-template-columns: 1fr 1fr
   }
 
-  .services p {
-    grid-column: 2
+  .services .feature {
+    grid-column: 1/-1;
+    grid-row: auto
   }
 
-  .timeline::before,
-  .timeline::after {
-    left: 22px
-  }
-
-  .timeline li,
-  .timeline li:nth-child(even) {
-    width: auto;
-    margin: 0;
-    padding: 0 0 32px 64px;
-    text-align: left
-  }
-
-  .timeline li::before,
-  .timeline li:nth-child(even)::before {
-    left: 0;
-    right: auto
-  }
-
-  .timeline p {
-    margin-left: 0
+  #process {
+    grid-template-columns: 1fr;
+    gap: 40px
   }
 
   .about-copy p+p {
@@ -716,16 +1226,16 @@ footer svg {
   header nav div {
     display: none
   }
+
+  .services {
+    grid-template-columns: 1fr
+  }
 }
 
 /* Motion */
 @media(prefers-reduced-motion:no-preference) {
   .hero {
     overflow: hidden
-  }
-
-  .hero h1 {
-    transform: translate3d(calc(var(--mx, 0)*-24px), calc(var(--y, 0)*.35px), 0)
   }
 
   /* Digimasc scene: pops up once on load, then follows the pointer a little against the wordmark. No tilt or hop:
@@ -764,47 +1274,25 @@ footer svg {
   .case:hover .tags li:nth-child(4) { transition-delay: 120ms }
   .case:hover .tags li:nth-child(5) { transition-delay: 160ms }
 
-  /* Services: the row's top rule is redrawn in the accent from the left, the title steps right and the number
-     darkens, so the hovered row reads as the current one. */
+  /* Services: the card lifts and Digimasc leans out when it is hovered or has focus. */
   .services li {
-    position: relative
+    transition: transform .3s cubic-bezier(.23, 1, .32, 1), box-shadow .3s ease, border-color .3s ease
   }
 
-  .services li::before {
-    content: "";
-    position: absolute;
-    inset: -1px 0 auto;
-    height: 2px;
-    background: var(--acc);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform .45s cubic-bezier(.23, 1, .32, 1)
+  .pet {
+    transition: transform .35s cubic-bezier(.34, 1.56, .64, 1)
   }
 
-  .services h3 {
-    transition: translate .3s cubic-bezier(.23, 1, .32, 1)
+  .services li:hover,
+  .services li:focus-within {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--acc) 50%, transparent);
+    box-shadow: 0 24px 40px -28px color-mix(in srgb, var(--ink) 45%, transparent)
   }
 
-  .services .num,
-  .services p {
-    transition: color .25s ease
-  }
-
-  .services li:hover::before,
-  .services li:focus-within::before {
-    transform: scaleX(1)
-  }
-
-  .services li:hover h3,
-  .services li:focus-within h3 {
-    translate: 12px 0
-  }
-
-  .services li:hover .num,
-  .services li:hover p,
-  .services li:focus-within .num,
-  .services li:focus-within p {
-    color: var(--ink)
+  .services li:hover .pet,
+  .services li:focus-within .pet {
+    transform: translateY(-6px) rotate(-4deg)
   }
 
   @supports (animation-timeline: view()) {
@@ -825,13 +1313,14 @@ footer svg {
     }
   }
 
-  .timeline li>div {
-    transform: translateY(calc((1 - var(--p, 1))*48px)) rotateY(calc((1 - var(--p, 1))*var(--r, 28deg)));
-    opacity: calc(.15 + var(--p, 1)*.85)
-  }
-
-  .timeline li:nth-child(even) {
-    --r: -28deg
+  /* The roadmap line draws itself once as the diagram scrolls into view. */
+  @supports (animation-timeline: view()) {
+    .road .path {
+      stroke-dasharray: 1;
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%
+    }
   }
 }
 
@@ -842,6 +1331,12 @@ footer svg {
   }
 }
 
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1
+  }
+}
 
 @keyframes frame-in {
   from {
