@@ -27,6 +27,20 @@ class HomeController extends Controller
         return view('project', ['project' => Project::active()->where('slug', $slug)->firstOrFail()]);
     }
 
+    public function sitemap()
+    {
+        $urls = collect([['loc' => url('/'), 'lastmod' => null]])->concat(
+            Project::active()->get()->map(fn ($p) => ['loc' => route('projects.show', $p->slug), 'lastmod' => $p->updated_at])
+        );
+
+        $xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
+        foreach ($urls as $u) {
+            $xml .= '<url><loc>'.e($u['loc']).'</loc>'.($u['lastmod'] ? '<lastmod>'.$u['lastmod']->toAtomString().'</lastmod>' : '').'</url>';
+        }
+
+        return response($xml.'</urlset>', 200, ['Content-Type' => 'application/xml']);
+    }
+
     public function contact(Request $request)
     {
         if ($request->filled('website')) { // honeypot anti-spam
