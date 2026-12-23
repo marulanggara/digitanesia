@@ -10,14 +10,9 @@
             </nav>
         </div>
         <div>
-            <h2>{{ setting('tech.title', 'Tech stack') }}</h2>
-            <ul>@foreach (setting('tech.groups', []) as $g)<li><a href="{{ route('home') }}#tech-stack">{{ $g['area'] }}</a></li>@endforeach</ul>
-        </div>
-        <div>
             <h2>For clients</h2>
             <ul>
                 <li><a href="{{ route('home') }}#services">Services</a></li>
-                <li><a href="{{ route('home') }}#tech-stack">Tech stack</a></li>
                 <li><a href="{{ route('home') }}#projects">Projects</a></li>
                 <li><a href="{{ route('home') }}#contact">Get in touch</a></li>
             </ul>

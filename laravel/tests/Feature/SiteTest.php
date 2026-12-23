@@ -11,6 +11,7 @@ use App\Models\Project;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Filament\Actions\Testing\TestAction;
+use Illuminate\Support\Facades\Mail;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -22,7 +23,7 @@ class SiteTest extends TestCase
 
     public function test_home_page_shows_seeded_content(): void
     {
-        $this->get('/')->assertOk()->assertSee(['Make digital', 'Our services', 'Mobile app development', 'Tech stack', 'Laravel', 'Rentra', 'hello@digitanesia.com']);
+        $this->get('/')->assertOk()->assertSee(['Make digital', 'Our services', 'Mobile app development', 'Rentra', 'hello@digitanesia.com'])->assertDontSee('id="tech-stack"', false);
     }
 
     public function test_project_page_shows_features_and_every_screenshot(): void
@@ -47,6 +48,9 @@ class SiteTest extends TestCase
     {
         $data = ['name' => 'Budi Santoso', 'email' => 'budi@example.com', 'message' => 'Halo', 'timeline' => '1–3 months'];
         $this->post('/contact', $data)->assertRedirect()->assertSessionHas('sent');
+        $mails = Mail::mailer()->getSymfonyTransport()->messages();
+        $this->assertCount(1, $mails);
+        $this->assertStringContainsString('hello@digitanesia.com', $mails[0]->getEnvelope()->getRecipients()[0]->getAddress());
         $this->assertDatabaseHas('contact_messages', ['email' => 'budi@example.com', 'name' => 'Budi Santoso', 'timeline' => '1–3 months']);
         $this->post('/contact', [])->assertSessionHasErrors(['name', 'email', 'message']);
         $this->post('/contact', [...$data, 'timeline' => 'Someday'])->assertSessionHasErrors('timeline');
@@ -56,7 +60,7 @@ class SiteTest extends TestCase
     {
         $this->actingAs(User::factory()->create());
         Livewire::test(Settings::class)->set('data.tech.groups', [['area' => 'Mobile', 'items' => [['name' => 'Flutter']]]])->call('save')->assertHasNoErrors();
-        $this->get('/')->assertSee(['Mobile', 'Flutter'])->assertDontSee('PHP');
+        $this->assertSame('Flutter', setting('tech.groups')[0]['items'][0]['name']);
     }
 
     public function test_admin_pages_open(): void

@@ -8,6 +8,7 @@ use App\Models\Service;
 use App\Models\TeamMember;
 use App\Models\Testimonial;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
 
 class HomeController extends Controller
@@ -47,14 +48,25 @@ class HomeController extends Controller
             return back()->with('sent', true);
         }
 
-        ContactMessage::create($request->validate([
+        $data = $request->validate([
             'name' => 'required|string|max:150',
             'company_name' => 'nullable|string|max:150',
             'timeline' => ['nullable', Rule::in(ContactMessage::TIMELINES)],
             'email' => 'required|email|max:150',
             'phone' => 'nullable|string|max:30',
             'message' => 'required|string|max:5000',
-        ]));
+        ]);
+
+        ContactMessage::create($data);
+
+        // Pesan sudah tersimpan; gagal kirim email tidak boleh membuat form error.
+        try {
+            Mail::raw(collect($data)->map(fn ($v, $k) => "$k: $v")->implode("\n"), fn ($m) => $m
+                ->to('hello@digitanesia.com')->replyTo($data['email'], $data['name'])
+                ->subject('New contact message from '.$data['name']));
+        } catch (\Throwable $e) {
+            report($e);
+        }
 
         return redirect(url('/').'#contact')->with('sent', true);
     }
